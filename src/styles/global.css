@@ -32,6 +32,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-heading);
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading, normal);
+  color: var(--color-heading, inherit);
   text-wrap: balance;
 }
 h1 { font-size: var(--text-xxl); }

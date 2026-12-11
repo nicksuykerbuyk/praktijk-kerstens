@@ -9,13 +9,22 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Toon een verplicht veld "Onderwerp" (wordt het onderwerp van de mail) */
+  askSubject?: boolean;
+  /** Tekst na een geslaagde verzending */
+  successText?: string;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const {
+  subject = 'Nieuwe aanvraag via de website',
+  showPhone = true,
+  askSubject = false,
+  successText = 'Bedankt! We nemen zo snel mogelijk contact met je op.',
+} = Astro.props;
 ---
 
-<form class="contact-form" method="post" action="/api/contact" novalidate>
-  <input type="hidden" name="subject" value={subject} />
+<form class="contact-form" method="post" action="/api/contact" novalidate data-success={successText}>
+  {!askSubject && <input type="hidden" name="subject" value={subject} />}
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
   <!-- Honeypot: onzichtbaar voor mensen, bots vullen het in -->
@@ -33,6 +42,13 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
       <input type="email" name="email" required autocomplete="email" maxlength="200" />
     </label>
   </div>
+
+  {askSubject && (
+    <label>
+      <span>Onderwerp *</span>
+      <input type="text" name="subject" required maxlength="150" />
+    </label>
+  )}
 
   {showPhone && (
     <label>
@@ -91,7 +107,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = form.dataset.success ?? 'Bedankt!';
         status.classList.add('is-success');
       } catch (err) {
         status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';

@@ -35,18 +35,18 @@ export default defineConfig({
    *     options: { variants: [{ weight: '100 900', style: 'normal', src: ['./src/assets/fonts/merk.woff2'] }] } }
    */
   fonts: [
+    // Public Sans (variabel), zoals op de vorige site; lokaal uit het npm-pakket @fontsource-variable/public-sans.
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Public Sans',
       cssVariable: '--font-brand-body',
-      fallbacks: ['system-ui', 'sans-serif'],
+      fallbacks: ['Arial', 'sans-serif'],
       options: {
         variants: [
           {
             weight: '100 900',
             style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            src: ['./node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2'],
           },
         ],
       },

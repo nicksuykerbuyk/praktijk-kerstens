@@ -3,3 +3,17 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Oude WordPress-site praktijkkerstens.be
+/home/ / 301
+/home / 301
+/vacatures/ / 301
+/vacatures / 301
+/cookiebeleid-eu/ /privacy 301
+/cookiebeleid-eu /privacy 301
+/wp-content/uploads/2022/10/Privacybeleid-Privacy-Policy.pdf /privacy 301
+/wp-content/uploads/2022/10/Cookiebeleid-Cookie-Policy.pdf /privacy 301
+/wp-admin / 301
+/wp-login.php / 301
+/feed / 301
+/feed/ / 301

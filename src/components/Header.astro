@@ -1,14 +1,25 @@
 ---
+/**
+ * Header van Praktijk Kerstens.
+ * Homepage (overlay): transparant boven de hero, wordt een groene balk met wit logo zodra je scrolt.
+ * Andere pagina's: altijd de groene balk.
+ */
+import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import logoWit from '../assets/logo-kort-wit.png';
 
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const current = Astro.url.pathname;
 ---
 
-<header class="site-header">
+<header class:list={['site-header', overlay ? 'site-header--overlay' : 'is-solid']} data-overlay={overlay ? '' : undefined}>
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      <Image src={logoWit} alt="" widths={[125, 250]} sizes="125px" loading="eager" />
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -30,38 +41,62 @@ const current = Astro.url.pathname;
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>('.site-header');
   const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
   const nav = document.getElementById('site-nav');
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    nav?.classList.toggle('is-open', !open);
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+    header?.classList.toggle('menu-open', open);
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
   });
-  nav?.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => {
-      toggle?.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('is-open');
-    }),
-  );
+
+  // Overlay-header: groene balk zodra er gescrold is
+  if (header?.hasAttribute('data-overlay')) {
+    const update = () => header.classList.toggle('is-solid', scrollY > 40);
+    update();
+    addEventListener('scroll', update, { passive: true });
+  }
 </script>
 
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-primary);
+    transition: background-color 0.25s, box-shadow 0.25s;
   }
+  .site-header--overlay {
+    position: fixed; left: 0; right: 0;
+    background: transparent;
+  }
+  .site-header.is-solid { background: var(--color-primary); box-shadow: var(--shadow-s); }
+
   .site-header__inner {
     display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
     min-height: var(--header-height);
   }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
+  .site-header__logo { display: block; transition: opacity 0.25s, visibility 0.25s; }
+  .site-header__logo img { width: 125px; height: auto; }
+  /* Bovenaan de homepage staat het grote logo al in de hero */
+  .site-header--overlay:not(.is-solid) .site-header__logo { opacity: 0; visibility: hidden; }
+
   .site-nav { display: flex; align-items: center; gap: var(--space-m); }
   .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-nav ul a { text-decoration: none; font-size: 1.1rem; color: var(--color-mint); transition: color 0.2s; }
+  .site-nav ul a:hover, .site-nav ul a:focus-visible { color: #ffffff; }
+  .site-header--overlay:not(.is-solid) .site-nav ul a { color: var(--color-nav); }
+  .site-header--overlay:not(.is-solid) .site-nav ul a:hover { color: var(--color-primary); }
 
-  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; margin-right: -0.75rem; cursor: pointer; color: #ffffff; }
+  .site-header--overlay:not(.is-solid):not(.menu-open) .site-header__toggle { color: var(--color-nav); }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {
     display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
   }
@@ -72,18 +107,23 @@ const current = Astro.url.pathname;
   [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
   [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .site-header__toggle { display: block; }
+    .site-header.menu-open { background: var(--color-primary); }
+    .site-header.menu-open .site-header__logo { opacity: 1; visibility: visible; }
     .site-nav {
       display: none;
       position: absolute; top: 100%; left: 0; right: 0;
       flex-direction: column; align-items: stretch;
-      padding: var(--space-m) var(--gutter) var(--space-l);
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-s) var(--gutter) var(--space-l);
+      background: var(--color-primary);
       box-shadow: var(--shadow-m);
     }
     .site-nav.is-open { display: flex; }
-    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+    .site-nav ul { flex-direction: column; gap: 0; }
+    .site-nav ul a, .site-header--overlay:not(.is-solid) .site-nav ul a {
+      display: block; padding: 0.7rem 0; color: #ffffff;
+      border-bottom: 1px solid color-mix(in srgb, #ffffff 20%, transparent);
+    }
   }
 </style>

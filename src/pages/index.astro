@@ -1,20 +1,275 @@
 ---
 /**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
+ * Homepage Praktijk Kerstens (one-pager, overgezet van de Themify-site).
  */
+import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+
+import logo from '../assets/logo-kerstens.png';
+import fotoEllen from '../assets/ellen-kerstens.jpg';
+import fotoBureau from '../assets/praktijk-bureau.jpg';
+import fotoSchoolbank from '../assets/praktijk-schoolbank.jpg';
+
+import iconLeren from '../assets/icons/accusoft.svg?raw';
+import iconTaal from '../assets/icons/comments.svg?raw';
+import iconArticulatie from '../assets/icons/comment-dots.svg?raw';
+import iconMond from '../assets/icons/teeth-solid.svg?raw';
+import iconMail from '../assets/icons/envelope-solid.svg?raw';
+
+const aanbod = [
+  { titel: 'Leerstoornissen', icon: iconLeren },
+  { titel: 'Taalstoornissen', icon: iconTaal },
+  { titel: 'Articulatieproblemen', icon: iconArticulatie },
+  { titel: 'Afwijkende mondgewoonten (OMFT)', icon: iconMond },
+];
+
+const tarieven = [
+  { naam: 'Logopedisch onderzoek (30min)', prijs: '€45,38' },
+  { naam: 'Therapie (30min)', prijs: '€38,37' },
+  { naam: 'Therapie (60min)', prijs: '€77,05' },
+  { naam: 'Ouderbegeleiding (60min)', prijs: '€77,05' },
+];
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout headerOverlay noindex>
+  <!-- Golvende rand rond de foto in de hero -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <defs>
+      <clipPath id="golf" clipPathUnits="objectBoundingBox">
+        <path d="M0.07,0 L0.86,0 C0.99,0.1 0.8,0.26 0.92,0.41 C1.02,0.54 0.87,0.69 0.95,0.83 C1,0.92 0.94,0.97 0.95,1 L0.05,1 C-0.01,0.86 0.07,0.72 0.025,0.58 C-0.01,0.45 0.065,0.3 0.025,0.16 C0.005,0.09 0.06,0.04 0.07,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <section id="home" class="hero">
+    <div class="hero__foto">
+      <Picture
+        src={fotoEllen}
+        formats={['avif', 'webp']}
+        widths={[400, 700, 917]}
+        sizes="(max-width: 860px) 100vw, 50vw"
+        alt="Logopediste Ellen Kerstens voor een muur met tegeltjes"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero__tekst stack">
+      <h1 class="hero__logo">
+        <Image src={logo} alt="Kerstens Logopediepraktijk" widths={[392, 784]} sizes="392px" loading="eager" />
+      </h1>
+      <h2>Regio Kalmthout – Essen – Wuustwezel</h2>
+      <p>Logopedie voor kinderen en jongeren met spraak-, taal-, leer- of oro-myofunctionele problemen</p>
+      <p><a class="btn btn--primary" href="#contact">Contact opnemen</a></p>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="intro">
+    <div class="container intro__inner">
+      <p>
+        In mijn praktijk help ik u en uw kind met leer- en taalstoornissen, articulatieproblemen of afwijkende
+        mondgewoonten. Voor meer informatie of een afspraak neem je vrijblijvend contact op.
+      </p>
+      <a class="intro__icon" href="#contact" aria-label="Naar het contactformulier" set:html={iconMail} />
+    </div>
+  </section>
+
+  <section id="toepassingen" class="section">
+    <div class="container">
+      <header class="kop kop--center">
+        <p class="eyebrow">Toepassingen</p>
+        <h2>Aanbod in de praktijk</h2>
+      </header>
+      <ul class="aanbod">
+        {aanbod.map((a) => (
+          <li class="aanbod__kaart">
+            <span class="aanbod__icon" set:html={a.icon} />
+            <h3>{a.titel}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="werkwijze" class="section">
+    <div class="container duo">
+      <Picture
+        class="duo__foto"
+        src={fotoBureau}
+        formats={['avif', 'webp']}
+        widths={[400, 700, 901]}
+        sizes="(max-width: 860px) 100vw, 30vw"
+        alt="De praktijkruimte met een bureau en een boekenkast"
+      />
+      <div class="stack">
+        <header class="kop">
+          <p class="eyebrow">Werkwijze</p>
+          <h2>Aanmelden via contactformulier of telefonisch</h2>
+        </header>
+        <p>
+          Na een eerste kennismakingsgesprek worden onderstaande stappen doorlopen, per aanmelding kan dit in kleine
+          maten verschillen. Tijdens het eerste gesprek leg ik u graag uit wat er voor uw kind specifiek nodig is.
+        </p>
+        <ol class="stappen">
+          <li><strong>Voorschrift voor logopedisch onderzoek</strong> (kinderarts, NKO-arts of huisarts)</li>
+          <li><strong>Logopedisch onderzoek met adviesgesprek</strong> (Praktijk Kerstens)</li>
+          <li><strong>Voorschrift logopedische therapie</strong> (kinderarts of NKO-arts)</li>
+        </ol>
+        <p>
+          Vervolgens kan therapie opgestart worden. De terugbetaling loopt via de verplichte ziekteverzekering (via het
+          RIZIV) of via de aanvullende verzekering van uw mutualiteit. Tijdens het eerste gesprek zal ook meer info
+          gegeven worden over de terugbetalingsmogelijkheden in uw specifieke situatie.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarieven" class="section section--alt">
+    <div class="container stack">
+      <header class="kop">
+        <p class="eyebrow">Prijs</p>
+        <h2>Gehanteerde tarieven</h2>
+      </header>
+      <div class="tarieven">
+        <div class="stack">
+          <p>
+            Op het einde van de maand zal u een rekening ontvangen van het aantal behandelingen. Na betaling ontvangt u
+            het getuigschrift hiervan dat u aan de mutualiteit kan bezorgen. Zij regelen dan de terugbetaling.
+          </p>
+          <p>Dit zijn de standaardtarieven van een geconventioneerde logopediste.</p>
+        </div>
+        <ul class="tarieven__lijst">
+          {tarieven.map((t) => (
+            <li><strong>{t.naam}</strong><span>{t.prijs}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="over-mij" class="section">
+    <div class="container duo">
+      <Picture
+        class="duo__foto"
+        src={fotoSchoolbank}
+        formats={['avif', 'webp']}
+        widths={[400, 700, 891]}
+        sizes="(max-width: 860px) 100vw, 30vw"
+        alt="Twee stoeltjes aan een schoolbank in de praktijk"
+      />
+      <div class="stack">
+        <header class="kop">
+          <p class="eyebrow">Over mij</p>
+          <h2>Mijn naam is Ellen</h2>
+        </header>
+        <p>
+          In 2017 studeerde ik af als logopediste. Doorheen de jaren deed ik ervaring op in het buitengewoon onderwijs en
+          in een multidisciplinaire praktijk. Sinds 2020 begon het te kriebelen om een eigen praktijk te starten en heb ik
+          deze sprong gewaagd.
+        </p>
+        <p>
+          Ondertussen combineer ik de praktijk met een job als ondersteuner in het onderwijs. Hierdoor kom ik regelmatig
+          langs op scholen en blijf ik voeling houden met de klaswerking.
+        </p>
+        <p>Regelmatig volg ik bijscholing om steeds mee te zijn met de nieuwe ontwikkelingen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--alt">
+    <div class="container container--narrow stack" style="--stack-space: var(--space-l)">
+      <header class="kop kop--center">
+        <p class="eyebrow">Contact</p>
+        <h2>Neem contact op</h2>
+        <p>
+          Bel naar <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, '')}`}>{site.contact.phone}</a> of stuur een
+          bericht via het formulier.
+        </p>
+      </header>
+
+      <ContactForm
+        askSubject
+        showPhone={false}
+        subject="Bericht via praktijkkerstens.be"
+        successText="Bedankt voor uw bericht! Wij beantwoorden uw bericht zo snel mogelijk."
+      />
+
+      <div class="gdpr stack" style="--stack-space: var(--space-s)">
+        <p class="eyebrow">GDPR</p>
+        <h3>Wat gebeurt er met uw persoonsgegevens?</h3>
+        <p>
+          Om een goede zorg te verlenen aan uw kind heb ik verschillende gegevens nodig. Als gevolg van de Europese
+          wetgeving (de Algemene Verordening Gegevensbescherming of afgekort in het Engels: de GDPR) vind ik het
+          belangrijk om je mee te delen welke gegevens ik van jou verzamel en wat ik hier precies mee doe. Voor meer
+          informatie kan je me steeds contacteren.
+        </p>
+        <p><a href="/privacy">Lees de privacyverklaring</a></p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  /* Kopjes zoals op de vorige site: groen kopje boven een zwarte titel */
+  .eyebrow { font-size: var(--text-l); font-weight: 700; letter-spacing: -0.02em; text-transform: none; color: var(--color-primary); }
+  .kop > * + * { margin-top: var(--space-xs); }
+  .kop--center { text-align: center; }
+  .kop--center p:not(.eyebrow) { margin-top: var(--space-s); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(100svh, 820px); }
+  .hero__foto { align-self: stretch; }
+  .hero__foto :global(picture), .hero__foto :global(img) { width: 100%; height: 100%; }
+  .hero__foto :global(img) { object-fit: cover; object-position: center 30%; clip-path: url(#golf); }
+  .hero__tekst { padding: calc(var(--header-height) + var(--space-l)) var(--gutter) var(--space-xl) clamp(2rem, 5vw, 4rem); max-width: 34rem; }
+  .hero__logo :global(img) { width: 392px; max-width: 100%; height: auto; }
+  .hero__tekst h2 { font-size: var(--text-xl); }
+
+  /* Intro-balk */
+  .intro { background: var(--color-primary); color: #ffffff; padding-block: var(--space-xl); }
+  .intro__inner { display: grid; grid-template-columns: 2fr 1fr; align-items: center; gap: var(--space-l); }
+  .intro__inner p { padding-right: var(--space-l); border-right: 1px solid #ffffff; font-size: var(--text-m); }
+  .intro__icon {
+    justify-self: center; display: grid; place-items: center;
+    width: 4rem; height: 4rem; border-radius: 50%;
+    background: #ffffff; color: var(--color-primary);
+    transition: transform 0.2s;
+  }
+  .intro__icon:hover { transform: scale(1.08); color: var(--color-primary); }
+  .intro__icon :global(svg) { width: 1.9rem; height: 1.9rem; }
+
+  /* Aanbod */
+  .aanbod { list-style: none; padding: 0; margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-l); max-width: 50rem; margin-inline: auto; }
+  .aanbod__kaart { background: #ffffff; box-shadow: var(--shadow-card); border-radius: var(--radius-s); padding: var(--space-l) var(--space-m); text-align: center; display: grid; justify-items: center; gap: var(--space-m); }
+  .aanbod__icon { color: var(--color-primary); }
+  .aanbod__icon :global(svg) { width: 80px; height: 80px; }
+  .aanbod__kaart h3 { font-size: var(--text-l); }
+
+  /* Foto + tekst */
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-xl); align-items: center; }
+  .duo :global(img.duo__foto) { width: 100%; height: auto; box-shadow: var(--shadow-card); }
+  .stappen { padding-left: 1.25em; display: grid; gap: var(--space-xs); }
+
+  /* Tarieven */
+  .tarieven { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); align-items: start; }
+  .tarieven__lijst { list-style: none; padding: 0; background: #ffffff; border-radius: var(--radius-s); box-shadow: var(--shadow-s); }
+  .tarieven__lijst li { display: flex; justify-content: space-between; gap: var(--space-m); padding: var(--space-s) var(--space-m); }
+  .tarieven__lijst li + li { border-top: 1px solid var(--color-border); }
+  .tarieven__lijst strong { color: var(--color-heading); }
+  .tarieven__lijst span { white-space: nowrap; }
+
+  .gdpr { padding-top: var(--space-l); border-top: 1px solid var(--color-border); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero__foto :global(img) { aspect-ratio: 4 / 4.2; height: auto; }
+    .hero__tekst { padding: var(--space-l) var(--gutter) var(--space-xl); max-width: none; }
+    .hero__logo :global(img) { width: 300px; }
+    .intro__inner { grid-template-columns: minmax(0, 1fr); }
+    .intro__inner p { padding-right: 0; border-right: 0; }
+    .aanbod { grid-template-columns: minmax(0, 1fr); }
+    .duo, .tarieven { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); }
+    .duo :global(img.duo__foto) { max-width: min(100%, 26rem); }
+  }
+</style>
