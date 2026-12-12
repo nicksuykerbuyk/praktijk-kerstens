@@ -51,7 +51,7 @@ export const site = {
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@praktijkkerstens.be',
+    to: 'ellen@praktijkkerstens.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
@@ -62,13 +62,14 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'info@praktijkkerstens.be', name: 'Website Praktijk Kerstens' },
+    from: { email: 'ellen@praktijkkerstens.be', name: 'Website Praktijk Kerstens' },
     smtp: {
       /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
       host: 'everest.mxrouting.net',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
-      username: 'info@praktijkkerstens.be',
+      /** info@ is enkel een doorverwijzing; de echte mailbox is ellen@ */
+      username: 'ellen@praktijkkerstens.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
       providerName: 'MXroute',
     },
