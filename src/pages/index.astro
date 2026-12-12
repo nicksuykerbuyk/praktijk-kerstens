@@ -218,9 +218,11 @@ const tarieven = [
   .kop--center p:not(.eyebrow) { margin-top: var(--space-s); }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(100svh, 820px); }
-  .hero__foto { align-self: stretch; }
-  .hero__foto :global(picture), .hero__foto :global(img) { width: 100%; height: 100%; }
+  /* Even hoog als op de vorige site (± 760 px), nooit hoger dan het scherm */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; height: min(47.5rem, 90svh); min-height: 34rem; }
+  .hero__foto { align-self: stretch; position: relative; overflow: hidden; }
+  .hero__foto :global(picture) { position: absolute; inset: 0; }
+  .hero__foto :global(img) { width: 100%; height: 100%; }
   .hero__foto :global(img) { object-fit: cover; object-position: center 30%; clip-path: url(#golf); }
   .hero__tekst { padding: calc(var(--header-height) + var(--space-l)) var(--gutter) var(--space-xl) clamp(2rem, 5vw, 4rem); max-width: 34rem; }
   .hero__logo :global(img) { width: 392px; max-width: 100%; height: auto; }
@@ -262,8 +264,8 @@ const tarieven = [
   .gdpr { padding-top: var(--space-l); border-top: 1px solid var(--color-border); }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero__foto :global(img) { aspect-ratio: 4 / 4.2; height: auto; }
+    .hero { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
+    .hero__foto { aspect-ratio: 4 / 4.2; max-height: 65svh; width: 100%; }
     .hero__tekst { padding: var(--space-l) var(--gutter) var(--space-xl); max-width: none; }
     .hero__logo :global(img) { width: 300px; }
     .intro__inner { grid-template-columns: minmax(0, 1fr); }
