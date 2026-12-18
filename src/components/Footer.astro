@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
 import logo from '../assets/logo-kerstens.png';
 
 const { contact } = site;
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
       <p>RIZIV-nummer: {contact.riziv}</p>
       <ul class="site-footer__links">
         <li><a href="/privacy">Privacyverklaring</a></li>
-        {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
+        {needsConsent && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
         <li><a href="https://billiebranding.be" target="_blank" rel="noopener">Webdesign door Billie Branding</a></li>
       </ul>
     </div>
